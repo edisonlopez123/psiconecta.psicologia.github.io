@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psiconecta — Encuentra a tu psicólogo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Nunito+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EAF4FA;
+    --bg-alt:#D7E9F4;
+    --surface:#FBFDFF;
+    --ink:#10131A;
+    --ink-soft:#525A63;
+    --moss:#2E8BC0;
+    --moss-dark:#0D1117;
+    --lamp:#B8E0F5;
+    --lamp-dark:#6FB8DE;
+    --rose:#5A8CAE;
+    --line: rgba(16,19,26,0.14);
+    --line-strong: rgba(16,19,26,0.28);
+    --radius: 18px;
+    --shadow: 0 20px 45px -25px rgba(16,19,26,0.35);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Nunito Sans', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    margin:0;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+
+  p{margin:0;}
+  a{color:inherit;}
+  ul{margin:0;padding:0;list-style:none;}
+  button{font-family:inherit;cursor:pointer;}
+
+  .wrap{
+    max-width:1160px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--moss);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:16px;height:1px;
+    background:var(--moss);
+    display:inline-block;
+  }
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(234,244,250,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 32px;
+    max-width:1160px;
+    margin:0 auto;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Fraunces', serif;
+    font-size:21px;
+    font-weight:600;
+    text-decoration:none;
+  }
+  .brand-mark{
+    width:30px;height:30px;
+    flex-shrink:0;
+  }
+  .nav-links{
+    display:flex;
+    gap:34px;
+    align-items:center;
+  }
+  .nav-links a{
+    text-decoration:none;
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    transition:color 0.2s ease;
+  }
+  .nav-links a:hover{color:var(--moss-dark);}
+  .nav-cta{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--moss);
+    color:#fff !important;
+    padding:11px 20px;
+    border-radius:100px;
+    font-size:14.5px;
+    font-weight:700;
+    text-decoration:none;
+    transition:background 0.2s ease, transform 0.2s ease;
+  }
+  .nav-cta:hover{background:var(--moss-dark); transform:translateY(-1px);}
+  .nav-toggle{
+    display:none;
+    background:none;border:none;
+    padding:6px;
+  }
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+    content:"";
+    display:block;
+    width:22px;height:2px;
+    background:var(--ink);
+    position:relative;
+    transition:0.2s;
+  }
+  .nav-toggle span::before{position:absolute; top:-7px;}
+  .nav-toggle span::after{position:absolute; top:7px;}
+
+  @media (max-width:860px){
+    .nav-links{
+      position:fixed;
+      inset:64px 0 0 0;
+      background:var(--bg);
+      flex-direction:column;
+      align-items:flex-start;
+      padding:28px 24px;
+      gap:22px;
+      transform:translateY(-8px);
+      opacity:0;
+      pointer-events:none;
+      transition:0.2s ease;
+      border-bottom:1px solid var(--line);
+    }
+    .nav-links.open{opacity:1; transform:translateY(0); pointer-events:auto;}
+    .nav-links a{font-size:17px;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:72px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+  }
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr; gap:44px;}
+  }
+
+  .hero h1{
+    font-size:clamp(38px, 5.2vw, 58px);
+    line-height:1.06;
+    margin:18px 0 20px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--moss-dark);
+    position:relative;
+  }
+  .hero-sub{
+    font-size:18px;
+    color:var(--ink-soft);
+    max-width:46ch;
+    margin-bottom:30px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:36px;
+  }
+  .btn-primary{
+    background:var(--lamp);
+    color:var(--moss-dark);
+    font-weight:800;
+    padding:15px 26px;
+    border-radius:100px;
+    text-decoration:none;
+    font-size:15.5px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform 0.2s ease, background 0.2s ease;
+    border:none;
+  }
+  .btn-primary:hover{background:var(--lamp-dark); transform:translateY(-2px);}
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+    font-weight:700;
+    padding:15px 22px;
+    border-radius:100px;
+    text-decoration:none;
+    font-size:15.5px;
+    border:1.5px solid var(--line-strong);
+    transition:0.2s ease;
+  }
+  .btn-ghost:hover{border-color:var(--moss); color:var(--moss-dark);}
+
+  .trust-row{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+  }
+  .trust-item{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    font-weight:600;
+  }
+  .trust-item svg{flex-shrink:0;}
+
+  /* ---- Signature: mood journal card ---- */
+  .journal-card{
+    background:var(--surface);
+    border-radius:24px;
+    padding:34px 30px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--line);
+    position:relative;
+  }
+  .journal-card::before{
+    content:"";
+    position:absolute;
+    left:0; top:26px; bottom:26px; width:2px;
+    background:repeating-linear-gradient(180deg, var(--rose) 0 6px, transparent 6px 12px);
+    border-radius:2px;
+    margin-left:14px;
+  }
+  .journal-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-left:30px;
+    display:block;
+    margin-bottom:6px;
+  }
+  .journal-prompt{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:23px;
+    margin:0 0 20px 30px;
+    color:var(--ink);
+  }
+  .mood-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:10px;
+    margin-left:30px;
+  }
+  .mood-chip{
+    background:var(--bg);
+    border:1.5px solid var(--line);
+    border-radius:14px;
+    padding:13px 10px;
+    text-align:center;
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--ink-soft);
+    transition:0.18s ease;
+  }
+  .mood-chip:hover{border-color:var(--moss);}
+  .mood-chip.active{
+    background:var(--moss);
+    border-color:var(--moss);
+    color:#fff;
+  }
+  .journal-hint{
+    margin:20px 0 0 30px;
+    font-size:13px;
+    color:var(--ink-soft);
+    min-height:18px;
+  }
+  .journal-hint strong{color:var(--moss-dark);}
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:88px 0;}
+  .section-head{
+    max-width:640px;
+    margin-bottom:52px;
+  }
+  .section-head h2{
+    font-size:clamp(28px,3.4vw,38px);
+    margin-top:14px;
+    line-height:1.15;
+  }
+  .section-head p{
+    color:var(--ink-soft);
+    font-size:16.5px;
+    margin-top:14px;
+  }
+  .alt{background:var(--bg-alt);}
+
+  /* ---------- COMO FUNCIONA ---------- */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  @media (max-width:820px){ .steps{grid-template-columns:1fr;} }
+  .step{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:30px 26px;
+  }
+  .step-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--lamp-dark);
+    font-weight:500;
+    display:block;
+    margin-bottom:16px;
+  }
+  .step h3{font-size:19px; margin-bottom:10px;}
+  .step p{color:var(--ink-soft); font-size:14.5px;}
+
+  /* ---------- ESPECIALIDADES ---------- */
+  .spec-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+  }
+  @media (max-width:820px){ .spec-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .spec-grid{grid-template-columns:1fr;} }
+  .spec-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:24px 22px;
+    transition:0.2s ease;
+    display:block;
+    width:100%;
+    text-align:left;
+    font-family:inherit;
+    cursor:pointer;
+  }
+  .spec-card:hover{border-color:var(--moss); transform:translateY(-3px);}
+  .spec-card.active{
+    border-color:var(--moss);
+    box-shadow:0 0 0 1.5px var(--moss);
+  }
+  .spec-icon{
+    width:38px;height:38px;
+    border-radius:10px;
+    background:var(--bg-alt);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:14px;
+  }
+  .spec-card h3{font-size:16.5px; margin-bottom:6px;}
+  .spec-card p{font-size:13.5px; color:var(--ink-soft);}
+  .spec-cta{
+    display:inline-block;
+    margin-top:14px;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--moss-dark);
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  /* ---------- PSICOLOGOS ---------- */
+  .psy-layout{
+    display:grid;
+    grid-template-columns:230px 1fr;
+    gap:36px;
+    align-items:start;
+  }
+  @media (max-width:820px){
+    .psy-layout{grid-template-columns:1fr;}
+  }
+  .psy-sidebar{
+    position:sticky;
+    top:96px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px;
+  }
+  @media (max-width:820px){
+    .psy-sidebar{position:static;}
+  }
+  .sidebar-title{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:12px;
+    padding-left:4px;
+  }
+  .sidebar-list{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+  }
+  @media (max-width:820px){
+    .sidebar-list{flex-direction:row; flex-wrap:wrap; gap:8px;}
+  }
+  .sidebar-btn{
+    display:block;
+    width:100%;
+    text-align:left;
+    background:none;
+    border:none;
+    border-radius:10px;
+    padding:10px 12px;
+    font-size:14px;
+    font-weight:600;
+    color:var(--ink-soft);
+    font-family:inherit;
+    transition:0.16s ease;
+  }
+  @media (max-width:820px){
+    .sidebar-btn{
+      width:auto;
+      border:1.5px solid var(--line);
+      padding:8px 14px;
+    }
+  }
+  .sidebar-btn:hover{background:var(--bg-alt); color:var(--ink);}
+  .sidebar-btn.active{
+    background:var(--moss);
+    color:#fff;
+  }
+  .filter-note{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:13.5px;
+    color:var(--moss-dark);
+    font-weight:700;
+    margin-bottom:28px;
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.01em;
+  }
+  .filter-note button{
+    background:none;border:none;
+    text-decoration:underline;
+    color:var(--ink-soft);
+    font-family:inherit;
+    font-size:12.5px;
+    font-weight:600;
+  }
+  .psy-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  @media (max-width:900px){ .psy-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:620px){ .psy-grid{grid-template-columns:1fr;} }
+  .psy-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:26px;
+    transition:0.25s ease;
+  }
+  .psy-card.hide{display:none;}
+  .psy-top{
+    display:flex;
+    gap:14px;
+    align-items:center;
+    margin-bottom:16px;
+  }
+  .avatar{
+    width:52px;height:52px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:17px;
+    color:#fff;
+    flex-shrink:0;
+    overflow:hidden;
+  }
+  .avatar img{
+    width:100%;height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .psy-name{font-size:16.5px; font-weight:700; font-family:'Fraunces', serif;}
+  .psy-role{font-size:13px; color:var(--ink-soft);}
+  .psy-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:16px;
+  }
+  .psy-tag{
+    font-size:11.5px;
+    font-weight:700;
+    padding:5px 10px;
+    border-radius:100px;
+    background:var(--bg-alt);
+    color:var(--moss-dark);
+  }
+  .psy-meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px solid var(--line);
+    padding-top:16px;
+  }
+  .psy-price{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:15px;
+    font-weight:500;
+  }
+  .psy-price span{color:var(--ink-soft); font-size:12px; display:block;}
+  .psy-book{
+    font-size:13px;
+    font-weight:700;
+    color:var(--moss-dark);
+    text-decoration:none;
+    border:none;
+    border-bottom:1.5px solid var(--lamp);
+    padding:0 0 2px;
+    background:none;
+    font-family:inherit;
+  }
+  .psy-actions{
+    display:flex;
+    align-items:center;
+  }
+  .psy-whatsapp-line{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    margin-top:14px;
+    padding-top:12px;
+    border-top:1px dashed var(--line);
+    font-size:12.5px;
+    font-weight:700;
+    color:#1DA851;
+    text-decoration:none;
+    transition:color 0.2s ease;
+  }
+  .psy-whatsapp-line:hover{color:#128C42;}
+  .psy-whatsapp-line svg{display:block; flex-shrink:0;}
+
+  /* ---------- TESTIMONIOS ---------- */
+  .quote-row{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  @media (max-width:900px){ .quote-row{grid-template-columns:1fr;} }
+  .quote-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:28px 24px;
+  }
+  .quote-top{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:16px;
+  }
+  .quote-top .avatar{
+    width:42px;height:42px;
+    font-size:14px;
+  }
+  .quote-name{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:14.5px;
+    color:var(--ink);
+  }
+  .quote-stars{
+    color:#F5B300;
+    font-size:13px;
+    letter-spacing:2px;
+    margin-top:2px;
+  }
+  .quote-card p.q{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:17px;
+    line-height:1.5;
+    margin-bottom:18px;
+    color:var(--ink);
+  }
+  .quote-who{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    font-weight:600;
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  /* ---------- PRECIOS ---------- */
+  .price-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+    align-items:stretch;
+  }
+  @media (max-width:900px){ .price-grid{grid-template-columns:1fr; max-width:420px; margin:0 auto;} }
+  .price-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:32px 26px;
+    display:flex;
+    flex-direction:column;
+  }
+  .price-card.featured{
+    background:var(--moss-dark);
+    color:#fff;
+    border-color:var(--moss-dark);
+    transform:translateY(-8px);
+  }
+  .price-card.featured .price-desc,
+  .price-card.featured .price-note{color:rgba(255,255,255,0.72);}
+  .price-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:14px;
+    color:var(--lamp-dark);
+  }
+  .price-card.featured .price-tag{color:var(--lamp);}
+  .price-amount{
+    font-family:'Fraunces', serif;
+    font-size:38px;
+    margin-bottom:4px;
+  }
+  .price-amount sub{font-size:14px; font-family:'Nunito Sans',sans-serif; font-weight:600;}
+  .price-desc{font-size:14px; color:var(--ink-soft); margin-bottom:22px;}
+  .price-list{margin-bottom:26px; flex-grow:1;}
+  .price-list li{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    font-size:14px;
+    margin-bottom:11px;
+  }
+  .price-note{font-size:12px; color:var(--ink-soft); margin-top:auto;}
+  .price-btn{
+    display:block;
+    text-align:center;
+    padding:13px;
+    border-radius:100px;
+    font-weight:700;
+    font-size:14.5px;
+    text-decoration:none;
+    background:var(--bg-alt);
+    color:var(--ink);
+    margin-bottom:14px;
+  }
+  .price-card.featured .price-btn{
+    background:var(--lamp);
+    color:var(--moss-dark);
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:760px;}
+  .faq-item{
+    border-bottom:1px solid var(--line);
+  }
+  .faq-q{
+    width:100%;
+    background:none;
+    border:none;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 4px;
+    text-align:left;
+    font-family:'Fraunces', serif;
+    font-size:17.5px;
+    color:var(--ink);
+  }
+  .faq-q .plus{
+    flex-shrink:0;
+    width:22px;height:22px;
+    position:relative;
+    margin-left:20px;
+  }
+  .faq-q .plus::before, .faq-q .plus::after{
+    content:"";
+    position:absolute;
+    background:var(--moss-dark);
+    transition:0.25s ease;
+  }
+  .faq-q .plus::before{width:16px;height:2px; top:10px; left:3px;}
+  .faq-q .plus::after{width:2px;height:16px; top:3px; left:10px;}
+  .faq-item.open .plus::after{transform:rotate(90deg); opacity:0;}
+  .faq-a{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.3s ease;
+  }
+  .faq-a p{
+    padding:0 4px 22px;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    max-width:60ch;
+  }
+
+  /* ---------- CTA FINAL ---------- */
+  .cta-final{
+    background:var(--moss-dark);
+    border-radius:28px;
+    padding:64px 48px;
+    text-align:center;
+    color:#fff;
+    margin:0 32px;
+  }
+  @media (max-width:640px){ .cta-final{padding:48px 26px; margin:0 20px;} }
+  .cta-final h2{color:#fff; font-size:clamp(26px,4vw,36px); margin-bottom:16px;}
+  .cta-final p{color:rgba(255,255,255,0.75); max-width:50ch; margin:0 auto 30px;}
+
+  /* ---------- MODAL: AGENDAR CITA ---------- */
+  .modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(24,32,26,0.55);
+    backdrop-filter:blur(3px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:200;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.22s ease;
+  }
+  .modal-overlay.open{opacity:1; pointer-events:auto;}
+  .modal-card{
+    background:#fff;
+    width:100%;
+    max-width:460px;
+    max-height:90vh;
+    overflow-y:auto;
+    border-radius:22px;
+    padding:32px 30px 28px;
+    box-shadow:0 30px 60px -20px rgba(20,28,22,0.45);
+    transform:translateY(14px) scale(0.98);
+    transition:transform 0.25s ease;
+  }
+  .modal-overlay.open .modal-card{transform:translateY(0) scale(1);}
+  .modal-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:6px;
+  }
+  .modal-head h3{
+    font-size:24px;
+  }
+  .modal-close{
+    background:none;
+    border:none;
+    width:30px;height:30px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--ink-soft);
+    flex-shrink:0;
+    transition:background 0.18s ease;
+  }
+  .modal-close:hover{background:var(--bg-alt);}
+  .modal-sub{
+    font-size:14px;
+    color:var(--ink-soft);
+    margin-bottom:24px;
+  }
+  .modal-sub strong{color:var(--ink);}
+  .modal-label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--ink);
+    margin-bottom:12px;
+  }
+  .slot-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .slot-btn{
+    background:var(--bg);
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    padding:12px 10px;
+    font-size:14px;
+    font-weight:600;
+    color:var(--ink);
+    text-align:center;
+    transition:0.18s ease;
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .slot-btn:hover{border-color:var(--moss);}
+  .slot-btn.selected{
+    background:var(--moss);
+    border-color:var(--moss);
+    color:#fff;
+  }
+  .field-group{margin-bottom:18px;}
+  .field-group label{
+    display:block;
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--ink);
+    margin-bottom:8px;
+  }
+  .field-group input{
+    width:100%;
+    padding:12px 14px;
+    border-radius:12px;
+    border:1.5px solid var(--line);
+    background:var(--bg);
+    font-family:'Nunito Sans', sans-serif;
+    font-size:14.5px;
+    color:var(--ink);
+  }
+  .field-group input:focus{
+    outline:none;
+    border-color:var(--moss);
+  }
+  .modal-confirm{
+    width:100%;
+    background:var(--moss);
+    color:#fff;
+    border:none;
+    padding:15px;
+    border-radius:12px;
+    font-weight:800;
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    transition:background 0.2s ease;
+    margin-top:6px;
+  }
+  .modal-confirm:hover{background:var(--moss-dark);}
+  .modal-note{
+    text-align:center;
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-top:14px;
+  }
+  .modal-success{
+    text-align:center;
+    padding:12px 0 4px;
+  }
+  .success-visual{
+    position:relative;
+    width:64px;height:64px;
+    margin:0 auto 18px;
+  }
+  .success-visual::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    border:2px solid var(--moss);
+    opacity:0;
+  }
+  .modal-success.show .success-visual::before{
+    animation:ringPulse 0.8s ease-out forwards;
+  }
+  .spark{
+    position:absolute;
+    top:50%;left:50%;
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--lamp);
+    opacity:0;
+    transform:translate(-50%,-50%) rotate(var(--a)) translateY(0) scale(0);
+  }
+  .modal-success.show .spark{
+    animation:sparkOut 0.7s ease-out forwards;
+    animation-delay:calc(var(--i) * 0.05s);
+  }
+  .modal-success .check-circle{
+    width:100%;height:100%;
+    border-radius:50%;
+    background:var(--bg-alt);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+    z-index:2;
+    transform:scale(0);
+  }
+  .modal-success.show .check-circle{
+    animation:popIn 0.45s cubic-bezier(.34,1.56,.64,1) forwards;
+  }
+  .modal-success .check-circle svg path{
+    stroke-dasharray:30;
+    stroke-dashoffset:30;
+  }
+  .modal-success.show .check-circle svg path{
+    animation:drawCheck 0.5s ease 0.2s forwards;
+  }
+  .modal-success h3, .modal-success p, .modal-success .modal-close-2{
+    opacity:0;
+    transform:translateY(6px);
+  }
+  .modal-success.show h3{ animation:fadeUp 0.4s ease 0.35s forwards; }
+  .modal-success.show p{ animation:fadeUp 0.4s ease 0.45s forwards; }
+  .modal-success.show .modal-close-2{ animation:fadeUp 0.4s ease 0.55s forwards; }
+  .modal-success h3{font-size:21px; margin-bottom:10px;}
+  .modal-success p{font-size:14px; color:var(--ink-soft); margin-bottom:26px;}
+  .modal-success .modal-close-2{
+    display:inline-block;
+    padding:12px 24px;
+    border-radius:100px;
+    background:var(--bg-alt);
+    font-weight:700;
+    font-size:14px;
+    color:var(--ink);
+    border:none;
+  }
+  @keyframes popIn{
+    0%{transform:scale(0);}
+    60%{transform:scale(1.12);}
+    100%{transform:scale(1);}
+  }
+  @keyframes drawCheck{
+    to{stroke-dashoffset:0;}
+  }
+  @keyframes ringPulse{
+    0%{opacity:0.6; transform:scale(0.8);}
+    100%{opacity:0; transform:scale(1.7);}
+  }
+  @keyframes sparkOut{
+    0%{opacity:0; transform:translate(-50%,-50%) rotate(var(--a)) translateY(0) scale(0);}
+    40%{opacity:1;}
+    100%{opacity:0; transform:translate(-50%,-50%) rotate(var(--a)) translateY(-34px) scale(1);}
+  }
+  @keyframes fadeUp{
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:56px 0 30px;
+  }
+  .foot-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1.2fr;
+    gap:36px;
+    padding-bottom:40px;
+    border-bottom:1px solid var(--line);
+  }
+  @media (max-width:760px){ .foot-grid{grid-template-columns:1fr 1fr; row-gap:32px;} }
+  .foot-brand p{color:var(--ink-soft); font-size:13.5px; margin-top:12px; max-width:32ch;}
+  .foot-col h4{font-size:13px; font-family:'IBM Plex Mono', monospace; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px; color:var(--ink-soft);}
+  .foot-col a{
+    display:block;
+    font-size:14px;
+    color:var(--ink);
+    text-decoration:none;
+    margin-bottom:10px;
+  }
+  .foot-col a:hover{color:var(--moss-dark);}
+  .crisis-box{
+    background:var(--rose);
+    color:#3A1D1A;
+    border-radius:14px;
+    padding:14px 16px;
+    font-size:12.5px;
+    line-height:1.5;
+  }
+  .foot-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:24px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  /* reveal animation */
+  .reveal{
+    opacity:0;
+    transform:translateY(16px);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  :focus-visible{
+    outline:2.5px solid var(--lamp-dark);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <nav class="nav">
+    <a href="#" class="brand">
+      <svg class="brand-mark" viewBox="0 0 30 30" fill="none">
+        <circle cx="11.5" cy="15" r="8" stroke="#2E8BC0" stroke-width="1.6"/>
+        <circle cx="18.5" cy="15" r="8" stroke="#B8E0F5" stroke-width="1.6"/>
+        <circle cx="15" cy="15" r="1.8" fill="#2E8BC0"/>
+      </svg>
+      Psiconecta
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#como-funciona">Cómo funciona</a></li>
+      <li><a href="#especialidades">Especialidades</a></li>
+      <li><a href="#psicologos">Psicólogos</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+      <li><a href="#psicologos" class="nav-cta">Reservar cita</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú"><span></span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Salud mental accesible para todos</span>
+        <h1>Encuentra al psicólogo <em>correcto</em>, no cualquiera.</h1>
+        <p class="hero-sub">Filtra por lo que estás viviendo —ansiedad, estrés, ánimo bajo— y agenda una sesión online con tarifas justas, pensadas para cualquier bolsillo.</p>
+        <div class="hero-actions">
+          <a href="#psicologos" class="btn-primary">
+            Ver psicólogos disponibles
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#como-funciona" class="btn-ghost">Cómo funciona</a>
+        </div>
+        <div class="trust-row">
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5l5.5 2v3.6c0 3.8-2.3 6.7-5.5 7.9-3.2-1.2-5.5-4.1-5.5-7.9V3.5L8 1.5z" stroke="#2E8BC0" stroke-width="1.3"/></svg>
+            100% confidencial
+          </div>
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#2E8BC0" stroke-width="1.3"/><path d="M8 4.5V8l2.5 1.5" stroke="#2E8BC0" stroke-width="1.3" stroke-linecap="round"/></svg>
+            Primera cita en 48h
+          </div>
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8c1.5-3 4-4.5 6-4.5s4.5 1.5 6 4.5c-1.5 3-4 4.5-6 4.5S3.5 11 2 8z" stroke="#2E8BC0" stroke-width="1.3"/><circle cx="8" cy="8" r="1.6" stroke="#2E8BC0" stroke-width="1.3"/></svg>
+            Desde S/ 35 la sesión
+          </div>
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5c-2.5 0-4.5 2-4.5 4.5 0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5c0-2.5-2-4.5-4.5-4.5z" stroke="#2E8BC0" stroke-width="1.3"/><circle cx="8" cy="6" r="1.6" stroke="#2E8BC0" stroke-width="1.3"/></svg>
+            Huancayo, El Tambo, Chilca
+          </div>
+        </div>
+      </div>
+
+      <div class="journal-card reveal">
+        <span class="journal-date">HOY · REGISTRO RÁPIDO</span>
+        <p class="journal-prompt">¿Cómo te sientes esta semana?</p>
+        <div class="mood-grid" id="moodGrid">
+          <button class="mood-chip" data-tag="ansiedad">Ansioso/a</button>
+          <button class="mood-chip" data-tag="estres-academico">Abrumado/a</button>
+          <button class="mood-chip" data-tag="animo">Triste</button>
+          <button class="mood-chip" data-tag="autoestima">Inseguro/a</button>
+          <button class="mood-chip" data-tag="relaciones">En conflicto</button>
+          <button class="mood-chip" data-tag="bienestar">Solo curioso/a</button>
+        </div>
+        <p class="journal-hint" id="journalHint">Elige lo que más se acerque — te mostramos psicólogos que trabajan justo eso.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">El proceso</span>
+        <h2>De la duda a la primera sesión, en tres pasos.</h2>
+        <p>Nada de formularios eternos ni salas de espera. Diseñado para encajar entre una clase y otra.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="step-num">01 / Cuéntanos qué pasa</span>
+          <h3>Registra cómo te sientes</h3>
+          <p>Un check-in de 30 segundos —como el de arriba— para entender qué tipo de acompañamiento buscas.</p>
+        </div>
+        <div class="step reveal">
+          <span class="step-num">02 / Te mostramos opciones</span>
+          <h3>Compara psicólogos reales</h3>
+          <p>Especialidad, enfoque, tarifa y disponibilidad, todo visible antes de escribirle a nadie.</p>
+        </div>
+        <div class="step reveal">
+          <span class="step-num">03 / Agenda y listo</span>
+          <h3>Reserva tu horario</h3>
+          <p>Eliges el horario entre clases, pagas con tarjeta o Yape, y recibes el enlace de videollamada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESPECIALIDADES -->
+  <section id="especialidades" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Lo que trabajamos</span>
+        <h2>Especialidades para lo que estés atravesando.</h2>
+        <p>No todo psicólogo entiende la mezcla real de trabajo, estudios, familia y todo lo demás. Los nuestros sí.</p>
+      </div>
+      <div class="spec-grid">
+        <button type="button" class="spec-card reveal" data-tag="ansiedad">
+          <div class="spec-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2v3M9 13v3M2 9h3M13 9h3M4.5 4.5l2 2M11.5 11.5l2 2M13.5 4.5l-2 2M6.5 11.5l-2 2" stroke="#2E8BC0" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <h3>Ansiedad y crisis de pánico</h3>
+          <p>Herramientas para bajar la activación antes de un examen o exposición.</p>
+          <span class="spec-cta">Ver psicólogos →</span>
+        </button>
+        <button type="button" class="spec-card reveal" data-tag="estres-academico">
+          <div class="spec-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 14V6l6-3 6 3v8" stroke="#2E8BC0" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 14v-4h4v4" stroke="#2E8BC0" stroke-width="1.4"/></svg></div>
+          <h3>Estrés académico</h3>
+          <p>Procrastinación, sobrecarga de parciales y presión por el promedio.</p>
+          <span class="spec-cta">Ver psicólogos →</span>
+        </button>
+        <button type="button" class="spec-card reveal" data-tag="animo">
+          <div class="spec-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="6" r="2.6" stroke="#2E8BC0" stroke-width="1.4"/><path d="M3.5 15c1-3 3.2-4.5 5.5-4.5s4.5 1.5 5.5 4.5" stroke="#2E8BC0" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <h3>Ánimo y motivación</h3>
+          <p>Cuando todo pesa más de lo normal y cuesta encontrar sentido a las cosas.</p>
+          <span class="spec-cta">Ver psicólogos →</span>
+        </button>
+        <button type="button" class="spec-card reveal" data-tag="autoestima">
+          <div class="spec-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 15.5s-6-3.7-6-8.2A3.3 3.3 0 0 1 9 5a3.3 3.3 0 0 1 6 2.3c0 4.5-6 8.2-6 8.2z" stroke="#2E8BC0" stroke-width="1.4"/></svg></div>
+          <h3>Autoestima</h3>
+          <p>Comparación constante, síndrome del impostor y autocrítica excesiva.</p>
+          <span class="spec-cta">Ver psicólogos →</span>
+        </button>
+        <button type="button" class="spec-card reveal" data-tag="relaciones">
+          <div class="spec-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="6" cy="9" r="2.6" stroke="#2E8BC0" stroke-width="1.4"/><circle cx="12" cy="9" r="2.6" stroke="#2E8BC0" stroke-width="1.4"/></svg></div>
+          <h3>Relaciones y familia</h3>
+          <p>Convivencia, pareja, distancia del hogar y vínculos que cuesta sostener.</p>
+          <span class="spec-cta">Ver psicólogos →</span>
+        </button>
+        <button type="button" class="spec-card reveal" data-tag="habitos">
+          <div class="spec-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z" stroke="#2E8BC0" stroke-width="1.4"/><path d="M9 6v3.5l2.3 1.3" stroke="#2E8BC0" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <h3>Hábitos y sueño</h3>
+          <p>Rutinas de estudio, pantallas y horarios de sueño desordenados.</p>
+          <span class="spec-cta">Ver psicólogos →</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PSICOLOGOS -->
+  <section id="psicologos">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Nuestro equipo</span>
+        <h2>Nuestros psicólogos</h2>
+        <p id="psyCount">6 profesionales disponibles.</p>
+      </div>
+
+      <div class="psy-layout">
+        <aside class="psy-sidebar">
+          <span class="sidebar-title">Especialidad</span>
+          <ul class="sidebar-list" id="sidebarList">
+            <li><button type="button" class="sidebar-btn active" data-tag="todas">Todas</button></li>
+            <li><button type="button" class="sidebar-btn" data-tag="ansiedad">Ansiedad</button></li>
+            <li><button type="button" class="sidebar-btn" data-tag="estres-academico">Estrés académico</button></li>
+            <li><button type="button" class="sidebar-btn" data-tag="animo">Ánimo bajo</button></li>
+            <li><button type="button" class="sidebar-btn" data-tag="autoestima">Autoestima</button></li>
+            <li><button type="button" class="sidebar-btn" data-tag="relaciones">Relaciones y familia</button></li>
+            <li><button type="button" class="sidebar-btn" data-tag="habitos">Hábitos y sueño</button></li>
+            <li><button type="button" class="sidebar-btn" data-tag="bienestar">Bienestar general</button></li>
+          </ul>
+        </aside>
+
+        <div>
+          <p class="filter-note" id="filterNote" style="display:none;">
+            Mostrando psicólogos para: <span id="filterLabel"></span>
+            <button id="clearFilter">Quitar filtro</button>
+          </p>
+          <div class="psy-grid" id="psyGrid">
+
+        <div class="psy-card reveal" data-tags="ansiedad,bienestar">
+          <div class="psy-top">
+            <div class="avatar" style="background:#2E8BC0;"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto de Daniela Rojas" loading="lazy"></div>
+            <div>
+              <div class="psy-name">Daniela Rojas</div>
+              <div class="psy-role">Psicóloga clínica · COP 28451</div>
+            </div>
+          </div>
+          <div class="psy-tags">
+            <span class="psy-tag">Ansiedad</span>
+            <span class="psy-tag">Ataques de pánico</span>
+          </div>
+          <div class="psy-meta">
+            <div class="psy-price">S/ 40<span>por sesión (50 min)</span></div>
+            <div class="psy-actions">
+              <button type="button" class="psy-book" data-name="Daniela Rojas" data-price="S/ 40">Reservar →</button>
+            </div>
+          </div>
+          <a class="psy-whatsapp-line" href="https://wa.me/51999999999?text=Hola%20Daniela%2C%20quisiera%20separar%20una%20cita" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Daniela Rojas">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.44 1.32 4.94L2.05 22l5.29-1.39c1.45.79 3.08 1.21 4.7 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0012.04 2zm5.8 14.1c-.24.68-1.4 1.31-1.93 1.36-.5.05-1 .25-3.4-.71-2.9-1.16-4.75-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.3.48-.15.17-.32.38-.45.51-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.65-.08.18-.21.75-.87.95-1.17.2-.3.4-.25.66-.15.27.1 1.71.81 2 .96.3.15.49.22.56.34.08.13.08.72-.16 1.4z"/></svg>
+            ¿Dudas? Escríbele por WhatsApp
+          </a>
+        </div>
+
+        <div class="psy-card reveal" data-tags="estres-academico,bienestar,habitos">
+          <div class="psy-top">
+            <div class="avatar" style="background:#6FB8DE;"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Foto de Martín Torres" loading="lazy"></div>
+            <div>
+              <div class="psy-name">Martín Torres</div>
+              <div class="psy-role">Psicólogo educativo · COP 31029</div>
+            </div>
+          </div>
+          <div class="psy-tags">
+            <span class="psy-tag">Estrés académico</span>
+            <span class="psy-tag">Procrastinación</span>
+          </div>
+          <div class="psy-meta">
+            <div class="psy-price">S/ 35<span>por sesión (50 min)</span></div>
+            <div class="psy-actions">
+              <button type="button" class="psy-book" data-name="Martín Torres" data-price="S/ 35">Reservar →</button>
+            </div>
+          </div>
+          <a class="psy-whatsapp-line" href="https://wa.me/51999999999?text=Hola%20Mart%C3%ADn%2C%20quisiera%20separar%20una%20cita" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Martín Torres">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.44 1.32 4.94L2.05 22l5.29-1.39c1.45.79 3.08 1.21 4.7 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0012.04 2zm5.8 14.1c-.24.68-1.4 1.31-1.93 1.36-.5.05-1 .25-3.4-.71-2.9-1.16-4.75-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.3.48-.15.17-.32.38-.45.51-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.65-.08.18-.21.75-.87.95-1.17.2-.3.4-.25.66-.15.27.1 1.71.81 2 .96.3.15.49.22.56.34.08.13.08.72-.16 1.4z"/></svg>
+            ¿Dudas? Escríbele por WhatsApp
+          </a>
+        </div>
+
+        <div class="psy-card reveal" data-tags="animo,autoestima">
+          <div class="psy-top">
+            <div class="avatar" style="background:#5A8CAE;"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Foto de Lucía Campos" loading="lazy"></div>
+            <div>
+              <div class="psy-name">Lucía Campos</div>
+              <div class="psy-role">Psicóloga clínica · COP 26877</div>
+            </div>
+          </div>
+          <div class="psy-tags">
+            <span class="psy-tag">Ánimo bajo</span>
+            <span class="psy-tag">Autoestima</span>
+          </div>
+          <div class="psy-meta">
+            <div class="psy-price">S/ 45<span>por sesión (50 min)</span></div>
+            <div class="psy-actions">
+              <button type="button" class="psy-book" data-name="Lucía Campos" data-price="S/ 45">Reservar →</button>
+            </div>
+          </div>
+          <a class="psy-whatsapp-line" href="https://wa.me/51999999999?text=Hola%20Luc%C3%ADa%2C%20quisiera%20separar%20una%20cita" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Lucía Campos">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.44 1.32 4.94L2.05 22l5.29-1.39c1.45.79 3.08 1.21 4.7 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0012.04 2zm5.8 14.1c-.24.68-1.4 1.31-1.93 1.36-.5.05-1 .25-3.4-.71-2.9-1.16-4.75-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.3.48-.15.17-.32.38-.45.51-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.65-.08.18-.21.75-.87.95-1.17.2-.3.4-.25.66-.15.27.1 1.71.81 2 .96.3.15.49.22.56.34.08.13.08.72-.16 1.4z"/></svg>
+            ¿Dudas? Escríbele por WhatsApp
+          </a>
+        </div>
+
+        <div class="psy-card reveal" data-tags="relaciones,animo">
+          <div class="psy-top">
+            <div class="avatar" style="background:#0D1117;"><img src="https://randomuser.me/api/portraits/men/76.jpg" alt="Foto de Javier Salazar" loading="lazy"></div>
+            <div>
+              <div class="psy-name">Javier Salazar</div>
+              <div class="psy-role">Psicólogo de pareja y familia · COP 29903</div>
+            </div>
+          </div>
+          <div class="psy-tags">
+            <span class="psy-tag">Relaciones</span>
+            <span class="psy-tag">Familia</span>
+          </div>
+          <div class="psy-meta">
+            <div class="psy-price">S/ 40<span>por sesión (50 min)</span></div>
+            <div class="psy-actions">
+              <button type="button" class="psy-book" data-name="Javier Salazar" data-price="S/ 40">Reservar →</button>
+            </div>
+          </div>
+          <a class="psy-whatsapp-line" href="https://wa.me/51999999999?text=Hola%20Javier%2C%20quisiera%20separar%20una%20cita" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Javier Salazar">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.44 1.32 4.94L2.05 22l5.29-1.39c1.45.79 3.08 1.21 4.7 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0012.04 2zm5.8 14.1c-.24.68-1.4 1.31-1.93 1.36-.5.05-1 .25-3.4-.71-2.9-1.16-4.75-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.3.48-.15.17-.32.38-.45.51-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.65-.08.18-.21.75-.87.95-1.17.2-.3.4-.25.66-.15.27.1 1.71.81 2 .96.3.15.49.22.56.34.08.13.08.72-.16 1.4z"/></svg>
+            ¿Dudas? Escríbele por WhatsApp
+          </a>
+        </div>
+
+        <div class="psy-card reveal" data-tags="autoestima,estres-academico">
+          <div class="psy-top">
+            <div class="avatar" style="background:#2E8BC0;"><img src="https://randomuser.me/api/portraits/women/21.jpg" alt="Foto de Valeria Ponce" loading="lazy"></div>
+            <div>
+              <div class="psy-name">Valeria Ponce</div>
+              <div class="psy-role">Psicóloga cognitivo-conductual · COP 30112</div>
+            </div>
+          </div>
+          <div class="psy-tags">
+            <span class="psy-tag">Autoestima</span>
+            <span class="psy-tag">Síndrome del impostor</span>
+          </div>
+          <div class="psy-meta">
+            <div class="psy-price">S/ 38<span>por sesión (50 min)</span></div>
+            <div class="psy-actions">
+              <button type="button" class="psy-book" data-name="Valeria Ponce" data-price="S/ 38">Reservar →</button>
+            </div>
+          </div>
+          <a class="psy-whatsapp-line" href="https://wa.me/51999999999?text=Hola%20Valeria%2C%20quisiera%20separar%20una%20cita" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Valeria Ponce">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.44 1.32 4.94L2.05 22l5.29-1.39c1.45.79 3.08 1.21 4.7 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0012.04 2zm5.8 14.1c-.24.68-1.4 1.31-1.93 1.36-.5.05-1 .25-3.4-.71-2.9-1.16-4.75-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.3.48-.15.17-.32.38-.45.51-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.65-.08.18-.21.75-.87.95-1.17.2-.3.4-.25.66-.15.27.1 1.71.81 2 .96.3.15.49.22.56.34.08.13.08.72-.16 1.4z"/></svg>
+            ¿Dudas? Escríbele por WhatsApp
+          </a>
+        </div>
+
+        <div class="psy-card reveal" data-tags="ansiedad,relaciones,bienestar">
+          <div class="psy-top">
+            <div class="avatar" style="background:#6FB8DE;"><img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Foto de Andrés Huamán" loading="lazy"></div>
+            <div>
+              <div class="psy-name">Andrés Huamán</div>
+              <div class="psy-role">Psicólogo clínico · COP 27540</div>
+            </div>
+          </div>
+          <div class="psy-tags">
+            <span class="psy-tag">Ansiedad social</span>
+            <span class="psy-tag">Relaciones</span>
+          </div>
+          <div class="psy-meta">
+            <div class="psy-price">S/ 42<span>por sesión (50 min)</span></div>
+            <div class="psy-actions">
+              <button type="button" class="psy-book" data-name="Andrés Huamán" data-price="S/ 42">Reservar →</button>
+            </div>
+          </div>
+          <a class="psy-whatsapp-line" href="https://wa.me/51999999999?text=Hola%20Andr%C3%A9s%2C%20quisiera%20separar%20una%20cita" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Andrés Huamán">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.44 1.32 4.94L2.05 22l5.29-1.39c1.45.79 3.08 1.21 4.7 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0012.04 2zm5.8 14.1c-.24.68-1.4 1.31-1.93 1.36-.5.05-1 .25-3.4-.71-2.9-1.16-4.75-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.3.48-.15.17-.32.38-.45.51-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.65-.08.18-.21.75-.87.95-1.17.2-.3.4-.25.66-.15.27.1 1.71.81 2 .96.3.15.49.22.56.34.08.13.08.72-.16 1.4z"/></svg>
+            ¿Dudas? Escríbele por WhatsApp
+          </a>
+        </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Voces de la comunidad</span>
+        <h2>Lo que dicen las personas que ya lo probaron.</h2>
+      </div>
+      <div class="quote-row">
+        <div class="quote-card reveal">
+          <div class="quote-top">
+            <div class="avatar" style="background:#2E8BC0;">CR</div>
+            <div>
+              <div class="quote-name">Camila Reyes</div>
+              <div class="quote-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            </div>
+          </div>
+          <p class="q">"Pensé que iba a ser incómodo, pero la primera sesión se sintió como hablar con alguien que de verdad entendía lo que estaba viviendo."</p>
+          <p class="quote-who">Diseñadora, 27 años</p>
+        </div>
+        <div class="quote-card reveal">
+          <div class="quote-top">
+            <div class="avatar" style="background:#6FB8DE;">JM</div>
+            <div>
+              <div class="quote-name">Jorge Medina</div>
+              <div class="quote-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            </div>
+          </div>
+          <p class="q">"Lo que más agradezco es el precio. No podía pagar terapia particular, y acá encontré algo real dentro de mi presupuesto."</p>
+          <p class="quote-who">Vendedor independiente, 34 años</p>
+        </div>
+        <div class="quote-card reveal">
+          <div class="quote-top">
+            <div class="avatar" style="background:#5A8CAE;">PV</div>
+            <div>
+              <div class="quote-name">Paola Vidal</div>
+              <div class="quote-stars" aria-label="4 de 5 estrellas">★★★★☆</div>
+            </div>
+          </div>
+          <p class="q">"Agendé entre reuniones desde el celular. En dos días ya tenía mi primera cita por videollamada."</p>
+          <p class="quote-who">Analista de sistemas, 24 años</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2>Todo lo que sueles preguntar antes de agendar.</h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q">¿Necesito pertenecer a alguna institución?<span class="plus"></span></button>
+          <div class="faq-a"><p>No. Cualquier persona puede usar Psiconecta. Si tu universidad, empresa o seguro tiene convenio, puedes verificarlo con tu correo institucional al registrarte para acceder a tarifa especial.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Mis sesiones son confidenciales frente a mi universidad?<span class="plus"></span></button>
+          <div class="faq-a"><p>Sí. Tu universidad nunca ve el contenido de tus sesiones. Si existe convenio, solo recibe reportes anónimos y agregados, sin nombres ni datos individuales.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Puedo cambiar de psicólogo si no me siento cómodo/a?<span class="plus"></span></button>
+          <div class="faq-a"><p>Sí, en cualquier momento y sin costo adicional. El vínculo con tu psicólogo importa más que la casilla que marcaste al inicio.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Qué pasa si necesito ayuda fuera de horario de atención?<span class="plus"></span></button>
+          <div class="faq-a"><p>Psiconecta no está diseñada para emergencias. Si estás en riesgo inmediato, comunícate con la Línea 113, opción 5 (Minsa) o acude al servicio de emergencias más cercano.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Cómo se validan los psicólogos?<span class="plus"></span></button>
+          <div class="faq-a"><p>Verificamos colegiatura activa en el Colegio de Psicólogos del Perú (COP), título profesional y al menos dos años de práctica clínica antes de aceptarlos en la plataforma.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section style="padding-top:0;">
+    <div class="cta-final reveal">
+      <h2>Tu bienestar no debería esperar al próximo semestre.</h2>
+      <p>Agenda tu primera sesión hoy. Sin compromisos largos, sin letra chica.</p>
+      <a href="#psicologos" class="btn-primary">Ver psicólogos disponibles</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="brand">
+          <svg class="brand-mark" viewBox="0 0 30 30" fill="none">
+            <circle cx="11.5" cy="15" r="8" stroke="#2E8BC0" stroke-width="1.6"/>
+            <circle cx="18.5" cy="15" r="8" stroke="#B8E0F5" stroke-width="1.6"/>
+            <circle cx="15" cy="15" r="1.8" fill="#2E8BC0"/>
+          </svg>
+          Psiconecta
+        </a>
+        <p>Plataforma de citas psicológicas para cualquier persona: horarios flexibles, tarifas justas y profesionales verificados.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Plataforma</h4>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#especialidades">Especialidades</a>
+      </div>
+      <div class="foot-col">
+        <h4>Equipo</h4>
+        <a href="#psicologos">Psicólogos</a>
+        <a href="#faq">Preguntas frecuentes</a>
+        <a href="#">Trabaja con nosotros</a>
+      </div>
+      <div class="foot-col">
+        <h4>Si es una emergencia</h4>
+        <div class="crisis-box">
+          Psiconecta no atiende crisis. Si tú o alguien más está en riesgo inmediato, llama a la <strong>Línea 113, opción 5</strong> (Minsa) o acude a emergencias.
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Psiconecta. Proyecto universitario — no sustituye atención médica de emergencia.</span>
+      <span>Huancayo, El Tambo, Chilca — Perú</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="bookingOverlay">
+  <div class="modal-card" id="modalCard">
+    <!-- Formulario de reserva -->
+    <div id="bookingForm">
+      <div class="modal-head">
+        <h3>Agenda una cita</h3>
+        <button class="modal-close" id="modalClose" aria-label="Cerrar">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <p class="modal-sub">Con <strong id="modalPsyName">—</strong> · <span id="modalPsyPrice">—</span> por sesión</p>
+
+      <span class="modal-label">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x="1.5" y="2.5" width="12" height="11" rx="2" stroke="#2E8BC0" stroke-width="1.2"/><path d="M1.5 6h12M4.5 1.5v2M10.5 1.5v2" stroke="#2E8BC0" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Horarios disponibles
+      </span>
+      <div class="slot-grid" id="slotGrid">
+        <button type="button" class="slot-btn" data-slot="Mar 11:00">Mar 11:00</button>
+        <button type="button" class="slot-btn" data-slot="Mié 17:00">Mié 17:00</button>
+        <button type="button" class="slot-btn" data-slot="Jue 19:00">Jue 19:00</button>
+        <button type="button" class="slot-btn" data-slot="Vie 16:00">Vie 16:00</button>
+      </div>
+
+      <div class="field-group">
+        <label for="bookingName">Tu nombre</label>
+        <input type="text" id="bookingName" placeholder="Nombre y apellido">
+      </div>
+      <div class="field-group">
+        <label for="bookingEmail">Correo</label>
+        <input type="email" id="bookingEmail" placeholder="tu@correo.com">
+      </div>
+
+      <button class="modal-confirm" id="modalConfirm">
+        Confirmar cita
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3 7.5h9M8.5 4l3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <p class="modal-note" id="modalError">Elige un horario para continuar.</p>
+    </div>
+
+    <!-- Estado de éxito -->
+    <div class="modal-success" id="bookingSuccess" style="display:none;">
+      <div class="success-visual">
+        <span class="spark" style="--a:0deg;--i:0"></span>
+        <span class="spark" style="--a:60deg;--i:1"></span>
+        <span class="spark" style="--a:120deg;--i:2"></span>
+        <span class="spark" style="--a:180deg;--i:3"></span>
+        <span class="spark" style="--a:240deg;--i:4"></span>
+        <span class="spark" style="--a:300deg;--i:5"></span>
+        <div class="check-circle">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M6 13.5l4.5 4.5L20 8" stroke="#2E8BC0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <h3>¡Cita agendada!</h3>
+      <p id="successDetail">Te escribimos a tu correo con el enlace de videollamada.</p>
+      <button class="modal-close-2" id="modalCloseSuccess">Listo</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Filtro unificado: mood chips, tarjetas de especialidad y sidebar -> filtran psicólogos
+  const moodChips = document.querySelectorAll('.mood-chip');
+  const specCards = document.querySelectorAll('.spec-card');
+  const sidebarBtns = document.querySelectorAll('.sidebar-btn');
+  const journalHint = document.getElementById('journalHint');
+  const psyGrid = document.getElementById('psyGrid');
+  const psyCards = document.querySelectorAll('.psy-card');
+  const filterNote = document.getElementById('filterNote');
+  const filterLabel = document.getElementById('filterLabel');
+  const clearFilter = document.getElementById('clearFilter');
+  const psyCount = document.getElementById('psyCount');
+
+  const labels = {
+    'ansiedad':'Ansiedad',
+    'estres-academico':'Estrés académico',
+    'animo':'Ánimo bajo',
+    'autoestima':'Autoestima',
+    'relaciones':'Relaciones y familia',
+    'habitos':'Hábitos y sueño',
+    'bienestar':'Bienestar general'
+  };
+
+  function countLabel(n){
+    return `${n} ${n === 1 ? 'profesional disponible' : 'profesionales disponibles'}.`;
+  }
+
+  function applyFilter(tag){
+    moodChips.forEach(c => c.classList.toggle('active', c.dataset.tag === tag));
+    specCards.forEach(c => c.classList.toggle('active', c.dataset.tag === tag));
+    sidebarBtns.forEach(b => b.classList.toggle('active', b.dataset.tag === tag));
+
+    let count = 0;
+    psyCards.forEach(card => {
+      const tags = card.dataset.tags.split(',');
+      const match = tags.includes(tag);
+      card.classList.toggle('hide', !match);
+      if(match) count++;
+    });
+
+    filterNote.style.display = 'flex';
+    filterLabel.textContent = labels[tag] + ` (${count} ${count === 1 ? 'psicólogo' : 'psicólogos'})`;
+    journalHint.innerHTML = `Mostrando psicólogos especializados en <strong>${labels[tag].toLowerCase()}</strong>, más abajo.`;
+    psyCount.textContent = countLabel(count);
+  }
+
+  function clearAllFilters(){
+    moodChips.forEach(c => c.classList.remove('active'));
+    specCards.forEach(c => c.classList.remove('active'));
+    sidebarBtns.forEach(b => b.classList.toggle('active', b.dataset.tag === 'todas'));
+    psyCards.forEach(c => c.classList.remove('hide'));
+    filterNote.style.display = 'none';
+    journalHint.textContent = 'Elige lo que más se acerque — te mostramos psicólogos que trabajan justo eso.';
+    psyCount.textContent = countLabel(psyCards.length);
+  }
+
+  moodChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      applyFilter(chip.dataset.tag);
+      document.getElementById('psicologos').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  specCards.forEach(card => {
+    card.addEventListener('click', () => {
+      applyFilter(card.dataset.tag);
+      document.getElementById('psicologos').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  sidebarBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if(btn.dataset.tag === 'todas'){
+        clearAllFilters();
+      } else {
+        applyFilter(btn.dataset.tag);
+      }
+    });
+  });
+
+  clearFilter.addEventListener('click', clearAllFilters);
+
+  // Conteo inicial
+  psyCount.textContent = countLabel(psyCards.length);
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const btn = item.querySelector('.faq-q');
+    const answer = item.querySelector('.faq-a');
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => {
+        o.classList.remove('open');
+        o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // ---- Modal: Agendar cita ----
+  const overlay = document.getElementById('bookingOverlay');
+  const modalPsyName = document.getElementById('modalPsyName');
+  const modalPsyPrice = document.getElementById('modalPsyPrice');
+  const slotGrid = document.getElementById('slotGrid');
+  const slotBtns = document.querySelectorAll('.slot-btn');
+  const bookingForm = document.getElementById('bookingForm');
+  const bookingSuccess = document.getElementById('bookingSuccess');
+  const successDetail = document.getElementById('successDetail');
+  const modalError = document.getElementById('modalError');
+  const bookingName = document.getElementById('bookingName');
+  const bookingEmail = document.getElementById('bookingEmail');
+  let selectedSlot = null;
+
+  function openBooking(name, price){
+    modalPsyName.textContent = name;
+    modalPsyPrice.textContent = price;
+    selectedSlot = null;
+    slotBtns.forEach(b => b.classList.remove('selected'));
+    bookingName.value = '';
+    bookingEmail.value = '';
+    modalError.style.opacity = '0';
+    bookingForm.style.display = 'block';
+    bookingSuccess.style.display = 'none';
+    bookingSuccess.classList.remove('show');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeBooking(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.psy-book').forEach(btn => {
+    btn.addEventListener('click', () => openBooking(btn.dataset.name, btn.dataset.price));
+  });
+
+  document.getElementById('modalClose').addEventListener('click', closeBooking);
+  document.getElementById('modalCloseSuccess').addEventListener('click', closeBooking);
+  overlay.addEventListener('click', (e) => { if(e.target === overlay) closeBooking(); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeBooking(); });
+
+  slotBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      slotBtns.forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedSlot = btn.dataset.slot;
+      modalError.style.opacity = '0';
+    });
+  });
+
+  document.getElementById('modalConfirm').addEventListener('click', () => {
+    if(!selectedSlot){
+      modalError.textContent = 'Elige un horario para continuar.';
+      modalError.style.color = '#B4544A';
+      modalError.style.opacity = '1';
+      return;
+    }
+    if(!bookingName.value.trim() || !bookingEmail.value.trim()){
+      modalError.textContent = 'Completa tu nombre y correo para continuar.';
+      modalError.style.color = '#B4544A';
+      modalError.style.opacity = '1';
+      return;
+    }
+    successDetail.textContent = `Tu cita con ${modalPsyName.textContent} es el ${selectedSlot}. Te escribimos a ${bookingEmail.value.trim()} con el enlace de videollamada.`;
+    bookingForm.style.display = 'none';
+    bookingSuccess.style.display = 'block';
+    bookingSuccess.classList.remove('show');
+    void bookingSuccess.offsetWidth; // fuerza reflow para reiniciar la animación
+    bookingSuccess.classList.add('show');
+  });
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
